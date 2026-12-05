@@ -1,5 +1,5 @@
-# GA4 – Freigabecheckliste (Entwurf)
-Nicht nach main mergen oder produktiv veröffentlichen, bevor die folgenden Punkte geprüft und ausdrücklich freigegeben sind. Zusätzliche Sperre: LIVE_ENABLED = false in assets/analytics.js. Vorschauen zeigen das Banner, schicken aber keine Google-Anfragen.
+# GA4 – Freigabe und Prüfprotokoll
+Der Websitebetreiber hat am 05.12.2026 die Veröffentlichung und Aktivierung ausdrücklich freigegeben. LIVE_ENABLED = true in assets/analytics.js. Vorschauen zeigen weiterhin das Banner, schicken aber keine Google-Analytics-Anfragen. Bei Auffälligkeiten die Sperre wieder setzen.
 
 ## Umfang und Technik
 - GA4 Mess-ID G-YSN7CSTJKN. Direkte gtag.js-Integration mit Ziel-ID statt des ungeprüften GTM-Containers. Die config-Methode ist laut Google für bestehende Integrationen weiterhin unterstützt; vor Freigabe Tag-Ziel und Funktionsfähigkeit prüfen. Keinen weiteren Google-Tag parallel installieren.
@@ -8,7 +8,7 @@ Nicht nach main mergen oder produktiv veröffentlichen, bevor die folgenden Punk
 - Cookies _ga und _ga_YSN7CSTJKN max. 180 Tage ohne Verlängerung; lokale Einwilligungsentscheidung 180 Tage gültig. Ablehnung und Zustimmung gleichwertig, Einstellungen im Footer und Datenschutz. Lokaler Widerruf deaktiviert den Tag, entfernt bekannte GA-Cookies und lädt die Seite neu.
 - page_view mit content_group/business_area; contact_click mit phone/email/whatsapp (nur Klick, nicht bestätigte Kontaktaufnahme; WhatsApp erst falls Links vorhanden). generate_lead nur bei bestätigter HTTP-Erfolgsantwort für Rückruf Verkehrsleitung und leerem Honeypot. Objektservice hat kein Rückrufformular.
 
-## Vor Freigabe
+## Anforderungen und verbleibende Prüfungen
 - Verantwortlichkeit und Property-Zugriff des Websitebetreibers sowie erforderliche Vereinbarungen mit Ana Verdes bzw. eigenständigen Unternehmen bestätigen. Keine personenbezogenen Reports gemeinsam nutzen ohne geklärte Rechtsgrundlage.
 - GA4-Auftragsverarbeitungsbedingungen und Drittlandgarantien prüfen, Datenschutzentwurf rechtlich prüfen. Google Workspace ersetzt nicht die Prüfung von Analytics.
 - Google-Signale, personalisierte Werbung, Nutzerbereitgestellte Daten und optionale Datenfreigaben deaktivieren; keine Ads-Zielgruppen oder weitere Tag-Ziele. Granulare Standort-/Gerätedaten reduzieren.
@@ -30,4 +30,9 @@ Nicht nach main mergen oder produktiv veröffentlichen, bevor die folgenden Punk
 - https://www.gesetze-im-internet.de/ttdsg/__25.html
 - https://business.safety.google/adsprocessorterms/
 
-Status: Entwurf. Keine Live-Messung, kein bestätigter Browser-/Netlify-Test und keine Änderung der Analytics-Kontoeinstellungen.
+## Bestätigter Stand vor Veröffentlichung (05.12.2026)
+- Google Analytics eingerichtet; Datenverarbeitungsbedingungen laut Kontoanzeige akzeptiert. Websitebetreiber und primärer Kontakt hinterlegt.
+- Optimierte Analysen und Werbepersonalisierung deaktiviert (0 von 307 Regionen); Google-Signale und nutzerbereitgestellte Daten nicht aktiviert; optionale Kontodatenfreigaben deaktiviert. E-Mail-Datenunkenntlichmachung aktiv. Zwei Monate Datenaufbewahrung, deaktivierte detaillierte Standort-/Gerätedatenerfassung und geklärte Zuständigkeit durch Betreiber bestätigt.
+- Drei benutzerdefinierte Dimensionen und Schlüsselereignis generate_lead eingerichtet; ohne Standardwert, einmal pro Ereignis.
+- 25 simulierte JavaScript-Tests bestanden. Netlify-Vorschau bereit; Banner am Desktop sichtbar, mobile Darstellung sowie Speicherung und Wiederöffnung nach Betreiberangabe in Ordnung. Screenshot des Netzwerkfilters google: 0 von 17 Anforderungen. Das belegt nur den beobachteten Vorschauzeitraum, nicht das Verhalten bei aktiver Live-Messung.
+- Ausdrückliche Freigabe erteilt. Noch offen: echte Produktions-Netzwerkprüfung vor Zustimmung, nach Zustimmung, nach Ablehnung/Widerruf; Überprüfung von GA4-Ereignissen und Cookie-Laufzeiten; Bestätigung der tatsächlichen Netlify-Veröffentlichung. Keine unabhängige rechtliche Prüfung oder Garantie der Datenschutzkonformität. Die Bestätigung für Nutzerdatenerhebung im GA4-Menü erst abgeben, wenn deren Aussage zutrifft.
