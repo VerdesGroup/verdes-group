@@ -66,6 +66,10 @@
         form.hidden = true;
         confirmation.hidden = false;
         confirmation.focus();
+        // Emit only a fixed signal after successful submission; no field values.
+        if (form.name === "rueckruf-verkehrsleitung" && !data.get("website")) {
+          try { document.dispatchEvent(new CustomEvent("vg:callback-success")); } catch {}
+        }
       } catch {
         status.classList.add("callback-error");
         status.textContent = msg.error;
