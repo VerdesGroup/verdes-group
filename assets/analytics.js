@@ -1,7 +1,7 @@
-/* GA4 consent-first integration. Do not enable until docs/analytics-release.md is complete. */
+/* GA4 consent-first integration. Production enabled after owner approval; see docs/analytics-release.md for checks. */
 (() => {
   "use strict";
-  const ID="G-YSN7CSTJKN", LIVE_ENABLED=false;
+  const ID="G-YSN7CSTJKN", LIVE_ENABLED=true;
   const production=location.protocol==="https:"&&["verdes-group.de","www.verdes-group.de"].includes(location.hostname);
   if(production&&!LIVE_ENABLED)return;
   const path=location.pathname.replace(/\/index\.html$/,"/").replace(/\/?$/,"/");
