@@ -17,3 +17,12 @@
 .objekt-hero .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:850px){.premium-hero .hero-copy h1{font-size:clamp(35px,6.6vw,52px)}}
 @media(max-width:480px){.premium-hero .hero-copy h1{font-size:clamp(33px,8.5vw,41px);margin-bottom:18px}.objekt-hero .page-hero-copy{padding:21px 18px;border-radius:16px}.objekt-hero .page-hero-copy h1{font-size:clamp(24px,6.3vw,30px)}.objekt-hero .btn-row .btn{max-width:100%;white-space:normal}}
+
+/* One unified hero surface; retain original photo proportions and readable copy. */
+.objekt-hero .page-hero-grid{background:#0b2540;border:1px solid #28485f;border-radius:22px;gap:0;align-items:stretch;overflow:hidden;box-shadow:0 12px 35px rgba(11,37,64,.13)}
+.objekt-hero .page-hero-copy{background:transparent;border:0;border-radius:0;box-shadow:none;padding:clamp(24px,3vw,48px);align-self:center}
+.objekt-hero .service-visual{margin:0;min-width:0;align-self:stretch;border:0;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;background:#0b2540;overflow:hidden}
+.objekt-hero .service-visual>img{display:block;width:100%;height:auto;object-fit:contain;border-radius:0}
+@media(min-width:851px){.objekt-hero .page-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:850px){.objekt-hero .page-hero-grid{grid-template-columns:1fr;border-radius:18px}.objekt-hero .service-visual{width:100%}.objekt-hero .page-hero-copy{padding:26px}}
+@media(max-width:480px){.objekt-hero .page-hero-copy{padding:24px 20px}.objekt-hero .page-hero-grid{border-radius:16px}}
