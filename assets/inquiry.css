@@ -1,0 +1,13 @@
+
+.vg-inquiry .callback-panel{align-items:start}
+.vg-inquiry-form{min-width:0;display:grid;gap:16px}
+.vg-inquiry-form[hidden],.vg-inquiry-form [hidden],.vg-inquiry [hidden]{display:none!important}
+.vg-inquiry-form textarea{width:100%;min-height:110px;resize:vertical;padding:12px 15px;border:1px solid #b9ccdc;border-radius:10px;background:#fbfdff;color:inherit;font:inherit;font-size:16px}
+.vg-inquiry-form textarea:focus{outline:2px solid #5288b4;outline-offset:2px}
+.vg-inquiry-form .vg-check{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.55}
+.vg-check input{flex:none;width:18px;height:18px;margin-top:3px}
+.vg-inquiry-form .btn:disabled{opacity:.65;cursor:wait}
+.vg-inquiry-form .btn{width:100%;white-space:normal}
+.vg-inquiry-form a{color:#245e87;text-decoration:underline}
+.vg-inquiry-form .callback-field input,.vg-inquiry-form .callback-field select{box-sizing:border-box}
+.vg-inquiry .callback-confirmation{align-self:start}
