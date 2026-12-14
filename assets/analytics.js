@@ -42,14 +42,14 @@
     if(tag)tag.remove();
     clearCookies();
   }
-  function canTrack(){return !blocked&&production&&LIVE_ENABLED&&!location.search&&!location.hash&&read()==="allow";}
+  function canTrack(){return !blocked&&production&&LIVE_ENABLED&&!location.search&&(!location.hash||["#anfrage","#rueckruf"].includes(location.hash))&&read()==="allow";}
   function page(){return location.origin+path;}
   function referrer(){try{const u=new URL(document.referrer);return ["https:","http:"].includes(u.protocol)?u.origin+"/":"";}catch{return "";}}
   function track(event,business,method){
     if(!active||!canTrack()||!["page_view","contact_click","generate_lead"].includes(event)||!["verdes_group","verkehrsleitung","objektservice"].includes(business))return;
     const p={send_to:ID,page_location:page(),page_referrer:referrer(),content_group:area,business_area:business};
     if(event==="contact_click"){if(!["phone","email","whatsapp"].includes(method))return;p.contact_method=method;}
-    if(event==="generate_lead")p.lead_type="callback";
+    if(event==="generate_lead"){if(!["callback","inquiry"].includes(method))return;p.lead_type=method;}
     window.gtag("event",event,p);
   }
   function start(){
@@ -102,7 +102,8 @@
     else{try{const u=new URL(href,location.origin);if(u.protocol==="https:"&&["wa.me","api.whatsapp.com","web.whatsapp.com"].includes(u.hostname))method="whatsapp";}catch{}}
     if(method)track("contact_click",business,method);
   },true);
-  document.addEventListener("vg:callback-success",()=>{if(area==="verkehrsleitung")track("generate_lead",area);});
+  document.addEventListener("vg:callback-success",()=>{if(area==="verkehrsleitung")track("generate_lead",area,"callback");});
+  document.addEventListener("vg:inquiry-success",()=>{if(["objektservice","verkehrsleitung"].includes(area))track("generate_lead",area,"inquiry");});
   function sync(){
     const choice=read();
     if(choice==="allow"&&!blocked){panel.hidden=true;start();}
