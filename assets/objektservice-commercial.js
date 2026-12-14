@@ -32,5 +32,11 @@ document.querySelectorAll(".os-commercial [data-quick-service]").forEach(link=>{
  });
 });
 document.addEventListener("vg:inquiry-success",()=>{quick.hidden=true;});
+function preselectFromAnchor(){
+ if(location.hash!=="#anfrage-treppenhausreinigung"||form.hidden)return;
+ transfer("Treppenhausreinigung","");
+}
+window.addEventListener("hashchange",preselectFromAnchor);
 refresh();quick.hidden=false;
+preselectFromAnchor();
 })();
