@@ -33,8 +33,9 @@ document.querySelectorAll(".os-commercial [data-quick-service]").forEach(link=>{
 });
 document.addEventListener("vg:inquiry-success",()=>{quick.hidden=true;});
 function preselectFromAnchor(){
- if(location.hash!=="#anfrage-treppenhausreinigung"||form.hidden)return;
- transfer("Treppenhausreinigung","");
+ const selections={"#anfrage-treppenhausreinigung":"Treppenhausreinigung","#anfrage-bueroreinigung":"Büroreinigung"};
+ if(!Object.prototype.hasOwnProperty.call(selections,location.hash)||form.hidden)return;
+ transfer(selections[location.hash],"");
 }
 window.addEventListener("hashchange",preselectFromAnchor);
 refresh();quick.hidden=false;
