@@ -8,3 +8,15 @@ body[data-brand="verkehrsleitung"] .os-service-dark .btn{background:#e6c99a;bord
 .vl-source-note{font-size:14px;line-height:1.7;color:#465b6f;margin-top:24px;max-width:950px}
 .vl-source-note a{color:#175785;text-decoration:underline}
 #anfrage-eu-lizenz{display:block;scroll-margin-top:100px}
+
+/* Pricing cards: navy / gold, B2B starting price. */
+.vl-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.vl-price-card{background:#fff;color:#0b2540;border:1px solid #d6e2eb;border-radius:20px;padding:clamp(23px,3vw,40px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.vl-price-card h3{margin:0;font-size:clamp(23px,2.4vw,32px);line-height:1.2;color:inherit}
+.vl-price-card p{margin:0;line-height:1.65;color:#465b6f}
+.vl-price-card .vl-price-amount{line-height:1.2;color:inherit}.vl-price-amount strong{font-size:clamp(25px,3vw,43px);letter-spacing:-.03em}.vl-price-amount span{font-size:17px}
+.vl-price-card .vl-price-tax{font-size:13px}.vl-price-card .btn{margin-top:auto;white-space:normal;text-align:center}
+.vl-price-dark{background:#0b2540;color:#fff;border-color:#28485f}.vl-price-dark .eyebrow{color:#e6c99a}.vl-price-dark p{color:#dce9f4}.vl-price-dark .btn-primary{background:#e6c99a;border-color:#e6c99a;color:#0b2540}.vl-price-dark .btn-primary:hover{background:#f1dbb9;border-color:#f1dbb9;color:#0b2540}
+.vl-price-list{display:grid;gap:10px;list-style:none;padding:0;margin:6px 0 15px;line-height:1.5}.vl-price-list li{display:flex;gap:10px;align-items:baseline}.vl-price-list li:before{content:"✓";color:#175785;font-weight:800;flex:none}.vl-price-dark .vl-price-list li:before{color:#e6c99a}
+#anfrage-verkehrsleitung{display:block;scroll-margin-top:100px}
+@media(max-width:760px){.vl-price-grid{grid-template-columns:1fr;gap:16px}}
