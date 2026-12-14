@@ -1,0 +1,10 @@
+/* Verkehrsleitung service pages: navy and warm gold, consistent with the brand. */
+.vl-service .vg-objekt-slogan{color:#e6c99a}
+.vl-service .btn-primary,.vl-service .btn-primary:hover{background:#e6c99a;border-color:#e6c99a;color:#0b2540}
+body[data-brand="verkehrsleitung"] .os-service-check{background:#edf4fa;color:#175785}
+body[data-brand="verkehrsleitung"] .os-service-list,body[data-brand="verkehrsleitung"] .os-breadcrumb a,body[data-brand="verkehrsleitung"] .os-service-back a,body[data-brand="verkehrsleitung"] .os-service-detail-link{color:#175785}
+body[data-brand="verkehrsleitung"] .os-service-dark .eyebrow{color:#e6c99a}
+body[data-brand="verkehrsleitung"] .os-service-dark .btn{background:#e6c99a;border-color:#e6c99a;color:#0b2540}
+.vl-source-note{font-size:14px;line-height:1.7;color:#465b6f;margin-top:24px;max-width:950px}
+.vl-source-note a{color:#175785;text-decoration:underline}
+#anfrage-eu-lizenz{display:block;scroll-margin-top:100px}
