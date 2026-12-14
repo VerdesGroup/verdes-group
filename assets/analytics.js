@@ -5,7 +5,7 @@
   const production=location.protocol==="https:"&&["verdes-group.de","www.verdes-group.de"].includes(location.hostname);
   if(production&&!LIVE_ENABLED)return;
   const path=location.pathname.replace(/\/index\.html$/,"/").replace(/\/?$/,"/");
-  const areas={"/":"verdes_group","/kontakt/":"verdes_group","/ueber-uns/":"verdes_group","/datenschutz/":"verdes_group","/impressum/":"verdes_group","/objektservice/":"objektservice","/objektservice/treppenhausreinigung/":"objektservice","/verkehrsleitung/":"verkehrsleitung","/verkehrsleitung/ro/":"verkehrsleitung","/verkehrsleitung/ru/":"verkehrsleitung"};
+  const areas={"/":"verdes_group","/kontakt/":"verdes_group","/ueber-uns/":"verdes_group","/datenschutz/":"verdes_group","/impressum/":"verdes_group","/objektservice/":"objektservice","/objektservice/treppenhausreinigung/":"objektservice","/objektservice/bueroreinigung/":"objektservice","/verkehrsleitung/":"verkehrsleitung","/verkehrsleitung/ro/":"verkehrsleitung","/verkehrsleitung/ru/":"verkehrsleitung"};
   if(!Object.prototype.hasOwnProperty.call(areas,path))return;
   const area=areas[path], key="vg_analytics_consent_v1", days=180*86400, optout="ga-disable-"+ID;
   const denied={analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
@@ -42,7 +42,7 @@
     if(tag)tag.remove();
     clearCookies();
   }
-  function canTrack(){return !blocked&&production&&LIVE_ENABLED&&!location.search&&(!location.hash||["#anfrage","#rueckruf","#anfrage-treppenhausreinigung","#kosten","#fragen"].includes(location.hash))&&read()==="allow";}
+  function canTrack(){return !blocked&&production&&LIVE_ENABLED&&!location.search&&(!location.hash||["#anfrage","#rueckruf","#anfrage-treppenhausreinigung","#anfrage-bueroreinigung","#kosten","#fragen"].includes(location.hash))&&read()==="allow";}
   function page(){return location.origin+path;}
   function referrer(){try{const u=new URL(document.referrer);return ["https:","http:"].includes(u.protocol)?u.origin+"/":"";}catch{return "";}}
   function track(event,business,method){
