@@ -1,0 +1,32 @@
+/* Shared visual system for dedicated Objektservice service pages. */
+.os-service-hero{padding-top:40px;padding-bottom:58px}
+.os-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#465b6f;margin-bottom:20px;line-height:1.6}
+.os-breadcrumb a{color:#205d49;text-decoration:underline;text-underline-offset:3px}
+.os-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.os-service-grid article{min-width:0;background:#fff;border:1px solid #d6e2eb;border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(17,47,75,.05)}
+.os-service-grid h3{margin:12px 0 8px;font-size:21px;color:#0b2540}
+.os-service-grid p,.os-service-split p{color:#465b6f;line-height:1.7;margin-bottom:0}
+.os-service-check{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 7px;border-radius:10px;background:#edf5f0;color:#205d49;font-weight:800}
+.os-service-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}
+.os-service-split h2{font-size:clamp(28px,3vw,43px);line-height:1.16;margin:12px 0 16px}
+.os-service-list{padding-left:20px;margin:18px 0;line-height:1.7;color:#294a3f}
+.os-service-list li{padding-left:3px;margin:7px 0}
+.os-service-dark,.os-service-price{border-radius:20px;padding:clamp(24px,3vw,38px)}
+.os-service-dark{background:#0b2540;color:#fff}
+.os-service-dark .eyebrow{color:#b5dc80}
+.os-service-dark h3{font-size:27px;color:#fff;margin:12px 0}
+.os-service-dark p{color:#e1eaf2}
+.os-service-dark .btn{background:#b5dc80;border-color:#b5dc80;color:#0b2540;margin-top:22px}
+.os-service-dark .btn:hover{background:#d0ebaa;color:#0b2540}
+.os-service-price{background:#fff;border:1px solid #d6e2eb}
+.os-service-price h3{font-size:22px}
+.os-service-faq{display:grid;gap:12px;max-width:950px}
+.os-service-faq details{border:1px solid #d6e2eb;background:#fff;border-radius:14px;padding:18px 22px}
+.os-service-faq summary{cursor:pointer;font-size:17px;font-weight:750;color:#0b2540;line-height:1.45}
+.os-service-faq details p{margin:12px 0 0;color:#465b6f;line-height:1.7}
+.os-service-back{margin-top:20px;text-align:center}
+.os-service-back a,.os-service-detail-link{color:#205d49;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.os-service-detail-link{display:inline-block;margin-top:14px;font-size:14px}
+#anfrage-treppenhausreinigung{display:block;position:relative;scroll-margin-top:100px}
+@media(max-width:850px){.os-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.os-service-split{grid-template-columns:1fr;gap:22px}}
+@media(max-width:580px){.os-service-grid{grid-template-columns:1fr;gap:12px}.os-service-hero{padding-top:24px;padding-bottom:36px}.os-service-grid article{padding:21px}.os-service-faq details{padding:16px}.os-service-dark .btn,.os-service-price .btn{white-space:normal;text-align:center;max-width:100%}}
