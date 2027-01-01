@@ -33,7 +33,7 @@ document.querySelectorAll(".os-commercial [data-quick-service]").forEach(link=>{
 });
 document.addEventListener("vg:inquiry-success",()=>{quick.hidden=true;});
 function preselectFromAnchor(){
- const selections={"#anfrage-treppenhausreinigung":"Treppenhausreinigung","#anfrage-bueroreinigung":"Büroreinigung"};
+ const selections={"#anfrage-treppenhausreinigung":"Treppenhausreinigung","#anfrage-entruempelung":"Entrümpelung","#anfrage-fensterreinigung":"Fensterreinigung","#anfrage-grund-und-endreinigung":"Grund- und Endreinigung","#anfrage-gartenpflege":"Grünpflege","#anfrage-bueroreinigung":"Büroreinigung"};
  if(!Object.prototype.hasOwnProperty.call(selections,location.hash)||form.hidden)return;
  transfer(selections[location.hash],"");
 }
